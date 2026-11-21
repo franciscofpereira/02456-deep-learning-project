@@ -47,3 +47,27 @@ def Evaluate(relevancies: list[list[bool]], queries: list[Query]) -> dict[str, f
         "mrr": total_mrr / n_queries,
         "ndcg": total_ndcg / n_queries,
     }
+
+def precision_at_k(relevancies: list[bool], k: int)-> float:
+    return sum(relevancies[:k]) / k
+
+def recall_at_k(relevancies: list[bool], n_relevant: int, k: int) -> float:
+    if n_relevant == 0:
+        return 0.0
+    return sum(relevancies[:k]) / n_relevant
+
+def reciprocal_rank_at_k(relevancies: list[bool], k: int) -> float:
+    for rank, is_rel in enumerate(relevancies[:k], start=1):
+        if is_rel:
+            return 1.0 / rank
+    return 0.0
+
+def ndcg_at_k(relevancies: list[bool], n_relevant: int, k: int) -> float:
+    dcg = sum(
+        1.0 / math.log2(rank + 1)
+        for rank, is_rel in enumerate(relevancies[:k], start=1)
+        if is_rel
+    )
+    ideal_hits = min(n_relevant, k)
+    idcg = sum(1.0 / math.log2(rank + 1) for rank in range(1, ideal_hits + 1))
+    return dcg / idcg if idcg > 0 else 0.0
