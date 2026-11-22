@@ -1,5 +1,8 @@
 from collections import defaultdict
+import json
 import math
+
+from pathlib import Path
 from src.data_utils.query import Query
 
 # This is Chico's imp of the evaluation metrics. I took it and modified it so that it could work with different k values (1, 5, 10). 
@@ -94,3 +97,46 @@ def Evaluate(relevancies: list[list[bool]], queries: list[Query], ks=(1, 5, 10))
             totals[f"ndcg@{k}"] += ndcg_at_k(relevancies[i], n_relevant, k)
 
     return {key: total / n_queries for key, total in totals.items()}
+
+#Saving and comparing the metrics
+
+def save_results(results: dict, path) -> None:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(results, f, indent=2)
+
+def load_results(results_dir) -> dict[str, dict]:
+    runs = {}
+    for p in sorted(Path(results_dir).glob("*.json")):
+        with open(p, "r", encoding="utf-8") as f:
+            runs[p.stem] = json.load(f)
+    return runs
+
+def compare_methods(runs: dict[str, dict], split: str) -> str:
+    metrics = list(next(iter(runs.values()))[split].keys())
+
+    best = {m: max(run[split][m] for run in runs.values()) for m in metrics}
+
+    lines = ["Method | " + " | ".join(metrics) + " |", "|---" * (len(metrics) + 1) + "|"]
+
+     # 4. One row per run
+    for key, run in runs.items():
+        cells = []
+        for m in metrics:
+            value = run[split][m]
+            cell = f"{value:.4f}" + ("*" if value == best[m] else "")
+            cells.append(cell)
+        lines.append("| " + key + " | " + " | ".join(cells) + " |")
+
+    return "\n".join(lines)
+
+if __name__ == "__main__":
+    import sys
+    runs = load_results(sys.argv[1])
+    splits = sys.argv[2:] or ["test"]
+    for split in splits:
+        print(f"\n## {split}\n")
+        print(compare_methods(runs, split))
+
+
