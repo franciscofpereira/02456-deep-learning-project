@@ -118,7 +118,7 @@ def compare_methods(runs: dict[str, dict], split: str) -> str:
 
     best = {m: max(run[split][m] for run in runs.values()) for m in metrics}
 
-    lines = ["Method | " + " | ".join(metrics) + " |", "|---" * (len(metrics) + 1) + "|"]
+    lines = ["| Method | " + " | ".join(metrics) + " |", "|---" * (len(metrics) + 1) + "|"]
 
      # 4. One row per run
     for key, run in runs.items():
