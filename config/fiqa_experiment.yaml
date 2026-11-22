@@ -12,8 +12,13 @@ max_seq_length: 256
 device: cpu
 base_path: "."
 top_k: 10
+eval_ks: [1, 5, 10]
+results_dir: "outputs/results/${dataset.name}"
+run_name: null
 
 # Keep Hydra in the current directory to ensure relative paths are correct
 hydra:
   run:
     dir: "outputs/${retriever.method}/"  # Separate directory for evaluation outputs
+  job:
+    chdir: false
