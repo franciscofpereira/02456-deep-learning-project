@@ -1,8 +1,9 @@
-pooling_type: 'mean' # mean | cls | max
+name: from_scratch
+pooling_type: 'mean' # mean | cls | max
 emb_dim: 128
 hidden_dim: 256
 n_heads: 8
 n_layers: 4
 feed_forward_dim: 512
-query_encoder_weights_path: retrieval_data/${dataset.name}/dpr/query_encoder_weights.pt
-document_encoder_weights_path: retrieval_data/${dataset.name}/dpr/document_encoder_weights.pt
+query_encoder_weights_path: "retrieval_data/${dataset.name}/${retriever.method}/${model.name}/query_encoder_weights.pt"
+document_encoder_weights_path: "retrieval_data/${dataset.name}/${retriever.method}/${model.name}/document_encoder_weights.pt"

@@ -1,10 +1,10 @@
 defaults:
-  - _self_  # Hydra magic
+  - _self_
   - dataset: fiqa
   - retriever: dpr
-  - model: pre_trained_model
+  - model: pre_trained_encoder
 
-document_embeddings_path: "retrieval_data/${dataset.name}/dpr_pretrained/document_embeddings.pt"
+document_embeddings_path: "retrieval_data/${dataset.name}/${retriever.method}/${model.name}/document_embeddings.pt"
 batch_size: 64
 learning_rate: 2e-5
 epochs: 10
@@ -16,7 +16,6 @@ device: cuda
 base_path: "."
 top_k: 10
 
-# Keep Hydra in the current directory to ensure relative paths are correct
 hydra:
   run:
-    dir: "outputs/${retriever.method}/"  # Separate directory for evaluation outputs
+    dir: "outputs/${retriever.method}/"
