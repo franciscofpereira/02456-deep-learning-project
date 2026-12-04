@@ -10,6 +10,7 @@ from src.data_utils.query import Query
 from src.retrievers.utils import retrieveQueryAndGetRelevancies
 from src.evaluation.metrics import Evaluate
 from src.training.trainer import Trainer
+from src.data_utils.visualizer import plot_attention
 import numpy as np
 from omegaconf import OmegaConf
 import torch
@@ -133,6 +134,16 @@ def main(cfg):
         document_embeddings = dpr.BuildDocumentEmbeddings(
             batch_size=cfg.batch_size, save_path=cfg.document_embeddings_path
         )
+
+        # Attention mapping (optional, uncomment to perform, pick only one at a time)
+
+        #First one is for fiqa with from scratch
+        #pairs = plot_attention(dpr.query_encoder, dpr.tokenizer, "how do i pay less tax on my savings account", device, k=10) 
+        
+        #Second one is for squad with from scratch
+        # pairs = plot_attention(dpr.query_encoder, dpr.tokenizer, "in what country is normandy located", device, k=10, save_path=f"outputs/dpr/attention_maps/{cfg.dataset.name}_{cfg.model.name}")
+        
+        # print(f"Top attention heads: {pairs}")
 
         dpr_train_relevancies = retrieveQueryAndGetRelevancies(dpr, train_queries, k=cfg.top_k)
         dpr_val_relevancies = retrieveQueryAndGetRelevancies(dpr, val_queries, k=cfg.top_k)
