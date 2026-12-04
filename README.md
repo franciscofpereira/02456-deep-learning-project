@@ -79,6 +79,9 @@ src/
 ## Code Contribution
 
 Francisco Ferro Pereira (`s252992`) : TF-IDF, DPR, Encoder, Results(eval) ~ 25% 
+
 Celinna Arellano (`s252660`) : BM25, DPR, Encoder ~ 25% 
+
 Mauricio Parás (`s253741`) : Data processing, Encoder, Results(eval) ~ 25%
+
 Trinity Evans (`s252753`) : BM25, DPR, Visualization ~ 25%
