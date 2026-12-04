@@ -78,9 +78,7 @@ src/
 
 ## Code Contribution
 
-| Student (ID) | Data & Eval. | Method: TF-IDF | Method: BM25 | Method: DPR | Method: Transformer Encoder | Results | Visualization | Total |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Francisco Ferro Pereira (`s252992`) |   | ✓ |   | ✓ |   | ✓ |   | 25% |
-| Celinna Arellano (`s252660`)        |   |   | ✓ | ✓ | ✓ |   |   | 25% |
-| Mauricio Parás (`s253741`)          | ✓ |   |   |   | ✓ | ✓ |   | 25% |
-| Trinity Evans (`s252753`)           |   |   | ✓ | ✓ |   |   | ✓ | 25% |
+Francisco Ferro Pereira (`s252992`) : TF-IDF, DPR, Encoder, Results(eval) ~ 25% 
+Celinna Arellano (`s252660`) : BM25, DPR, Encoder ~ 25% 
+Mauricio Parás (`s253741`) : Data processing, Encoder, Results(eval) ~ 25%
+Trinity Evans (`s252753`) : BM25, DPR, Visualization ~ 25%
